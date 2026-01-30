@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff8a80 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #5a3e2b;
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(139, 90, 43, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: all 0.5s ease;
+    animation: containerFloat 6s ease-in-out infinite;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 40px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    color: #5a3e2b;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.time-unit {
+    background: rgba(255, 255, 255, 0.4);
+    padding: 25px 20px;
+    border-radius: 15px;
+    min-width: 120px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.time-unit::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.time-unit:hover::before {
+    left: 100%;
+}
+
+.time-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.years-unit {
+    background: url('flower 1.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.years-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: url('flower 1.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.5);
+    background-blend-mode: overlay;
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.days-unit {
+    background: url('flower 2.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.days-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: url('flower 2.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.5);
+    background-blend-mode: overlay;
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.hours-unit {
+    background: url('flower 3.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.hours-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: url('flower 3.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.5);
+    background-blend-mode: overlay;
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.minutes-unit {
+    background: url('flower 4.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.minutes-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: url('flower 4.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.5);
+    background-blend-mode: overlay;
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.seconds-unit {
+    background: url('flower 5.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.4);
+    background-blend-mode: overlay;
+}
+
+.seconds-unit:hover {
+    transform: translateY(-8px) scale(1.05);
+    background: url('flower 5.jpg') center center / cover no-repeat,
+                rgba(255, 255, 255, 0.5);
+    background-blend-mode: overlay;
+    box-shadow: 0 12px 24px rgba(139, 90, 43, 0.3);
+}
+
+.value {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+    color: #5a3e2b;
+    position: relative;
+    display: inline-block;
+}
+
+.label {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    color: #5a3e2b;
+}
+
+.target-date {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-top: 20px;
+    color: #5a3e2b;
+}
+
+.nepogano {
+    font-size: 1.2rem;
+    opacity: 0.8;
+    margin-top: 10px;
+    color: #5a3e2b;
+}
+
+@keyframes containerFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .timer {
+        gap: 15px;
+    }
+    
+    .time-unit {
+        min-width: 90px;
+        padding: 20px 15px;
+    }
+    
+    .value {
+        font-size: 2rem;
+    }
+}
